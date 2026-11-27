@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Management System</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><span class="logo">IMS</span><b>Inventory Management</b></div><span class="tag">JAVA FULL STACK PROJECT</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">WAREHOUSE OVERVIEW</p><h1>Inventory Dashboard</h1><p class="muted">Manage products, monitor stock and track inventory levels.</p></div>
+<div class="stats"><div><small>Total products</small><strong id="totalCount">0</strong></div><div class="warning"><small>Low stock items</small><strong id="lowCount">0</strong></div></div></section>
+<section class="panel"><div class="section-head"><div><h2 id="formTitle">Add a product</h2><p class="muted">Enter product and stock information.</p></div><button class="secondary" id="clearBtn" type="button">Clear</button></div>
+<form id="productForm"><input type="hidden" id="productId"><div class="grid">
+<label>Product name<input id="name" required placeholder="Wireless keyboard"></label>
+<label>SKU / Product code<input id="sku" required placeholder="KB-1001"></label>
+<label>Category<input id="category" required placeholder="Accessories"></label>
+<label>Unit price (INR)<input id="price" type="number" min="0" step="0.01" required></label>
+<label>Available quantity<input id="quantity" type="number" min="0" required></label>
+<label>Low-stock threshold<input id="reorderLevel" type="number" min="0" value="5" required></label>
+</div><div class="actions"><button class="primary" id="saveBtn">Save product</button><span id="message" role="status"></span></div></form></section>
+<section class="panel"><div class="section-head wrap"><div><h2>Product inventory</h2><p class="muted">Search products or view items that need restocking.</p></div>
+<div class="tools"><input id="search" placeholder="Search name, SKU or category"><button class="secondary" id="searchBtn" type="button">Search</button><button class="secondary" id="allBtn" type="button">All</button><button class="secondary" id="lowBtn" type="button">Low stock</button></div></div>
+<div class="table-wrap"><table><thead><tr><th>SKU</th><th>Product</th><th>Category</th><th>Unit price</th><th>Quantity</th><th>Stock status</th><th>Actions</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody></table></div></section>
+<footer>Inventory Management System · Java · Spring Boot · REST API · H2</footer></main><script src="app.js"></script></body></html>
